@@ -9,7 +9,7 @@ A lightweight Go reimplementation of the offensive fortune web app.
 - Falls back to plaintext `%`-delimited fortunes if needed
 - Rotates ROT13 text when the fortune flags require it
 - Serves a minimal HTML page with a black-on-white-and-monospaced style
-- Logs each root request to a SQLite database in `data/requests.db`
+- Logs every HTTP hit to standard output for Docker log collection
 
 ## Run
 
@@ -25,5 +25,5 @@ Then open:
 ## Options
 
 ```bash
-go run . -dir /usr/share/games/fortunes/off/ -addr :6724 -db data/requests.db
+go run . -dir /usr/share/games/fortunes/off/ -addr :6724
 ```

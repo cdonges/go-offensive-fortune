@@ -13,7 +13,7 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates wget \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /app/data /usr/share/games/fortunes/off
+    && mkdir -p /usr/share/games/fortunes/off
 
 RUN wget -q https://deb.debian.org/debian/pool/main/f/fortune-mod/fortunes-off_1.99.1-7.1_all.deb -O /tmp/fortunes-off.deb \
     && dpkg -x /tmp/fortunes-off.deb /tmp/fortunes-off \
@@ -23,4 +23,4 @@ COPY --from=build /out/go-offensive-fortune /usr/local/bin/go-offensive-fortune
 
 EXPOSE 6724
 
-ENTRYPOINT ["/usr/local/bin/go-offensive-fortune", "-dir", "/usr/share/games/fortunes/off/", "-db", "/app/data/requests.db"]
+ENTRYPOINT ["/usr/local/bin/go-offensive-fortune", "-dir", "/usr/share/games/fortunes/off/"]
